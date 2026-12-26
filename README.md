@@ -1,73 +1,56 @@
-## 👋 About me
- 
-I build the part of software that **can't afford to fail**: moving money.
- 
-For 10+ years I've worked on payment and insurance systems in Paraguay and the US. My focus is backends where a duplicate request, a slow dependency, or a lost message has real consequences, so I design for **idempotency, retries, and graceful failure** from day one.
- 
-I'm also an early adopter of **AI-assisted, specification-driven development**: I write the spec and acceptance criteria first, let AI agents help with code, tests and docs, and **review every change as a human**.
- 
-## 🏗️ Selected work
- 
-> Most of my work is for employers, so the code is private. Here is what I built, and the thinking behind it.
- 
-| Project | What it does | Stack |
+# Hi, I'm Fabián 🇵🇾
+
+**Senior software engineer. I build AI agents with the same care I give to payment systems.**
+
+For 10+ years I've worked on payment and insurance systems in Paraguay and the US, where a duplicate request or a lost message has real consequences. Now I bring those habits to AI: **the model proposes, the code decides, and a person approves what matters.**
+
+[LinkedIn](https://www.linkedin.com/in/fabianskier/) · Asunción, Paraguay · Spanish and Guaraní (native), English (professional)
+
+## Featured: Sales Agent
+
+<a href="https://fabianskier.github.io/sales-agent/en/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fabianskier/sales-agent/main/site/public/capturas/pendiente-dark.png">
+    <img src="https://raw.githubusercontent.com/fabianskier/sales-agent/main/site/public/capturas/pendiente-light.png" alt="Sales Agent: a chat in Spanish on the left and the priced order, waiting for confirmation, on the right">
+  </picture>
+</a>
+
+Shops order by chat, in everyday Spanish. The agent finds the products and prepares the order, but prices, stock and permissions always come from tested code, and nothing is ordered until a person presses Confirm. It is a demo with invented data.
+
+- **Agent loop written by hand**, with no agent framework, on the Claude API.
+- **Measured, not guessed:** 26 of 30 on conversations never used to tune it. The target was 90%, and the docs explain what failed.
+- **Cheap to run:** USD 0.00075 per message on average, with a daily spending limit.
+
+Python · FastAPI · PostgreSQL · React · Claude · Langfuse
+
+**[Watch the two-minute video and read the docs](https://fabianskier.github.io/sales-agent/en/)** · [Code](https://github.com/fabianskier/sales-agent)
+
+## More projects
+
+| Project | What it does | Built with |
 |---|---|---|
-| **Payments API Hub** | One REST entry point for a platform processing **~2.4M transactions/month**. Each product (QR, payment links, online payments, checkout) is exposed as *product + action + workflow*, so new products plug in **without touching the core**. | Java · Spring Boot · Kong · DynamoDB · New Relic |
-| **Webhook notification service** | Reliable delivery of payment events: exponential-backoff retries for **up to 24 h**, a full audit trail of every attempt, manual resend, and per-merchant payload filters. | AWS Lambda · Step Functions · SQS · EventBridge · DynamoDB |
-| **Cross-border QR payments** | QR integrations for **Argentina, Bolivia, Colombia and Peru**, built with hexagonal architecture. | Java · Spring Boot |
-| **Insurance data pipeline** | Ingests data from many formats into one system, driven by a **DSL built with Elixir metaprogramming**. Includes a React + TypeScript frontend over GraphQL. | Elixir · GenStage · Phoenix · React · Absinthe |
- 
-### 🔍 How a webhook delivery works (simplified)
- 
-```mermaid
-flowchart LR
-    A[Payment event] --> B{Merchant rules:<br/>send this payload?}
-    B -- no --> X[Skip + audit]
-    B -- yes --> C[Deliver to merchant]
-    C -- 2xx --> D[(Audit: delivered)]
-    C -- fail --> E[Wait: exponential backoff]
-    E --> F{Still inside<br/>retry window?}
-    F -- yes --> C
-    F -- no --> G[(Audit: gave up)]
-    G -. manual resend .-> C
-```
- 
-Every attempt is recorded, so support can always answer: *"Did the merchant get this event, and when?"*
- 
-## 🧰 Tech stack
- 
-<p>
-  <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white">
-  <img alt="Elixir" src="https://img.shields.io/badge/Elixir-4B275F?logo=elixir&logoColor=white">
-  <img alt="Phoenix" src="https://img.shields.io/badge/Phoenix-FD4F00?logo=phoenixframework&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB">
-  <img alt="GraphQL" src="https://img.shields.io/badge/GraphQL-E10098?logo=graphql&logoColor=white">
-  <img alt="Ruby on Rails" src="https://img.shields.io/badge/Rails-CC0000?logo=rubyonrails&logoColor=white">
-  <img alt="Swift" src="https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white">
-</p>
-<p>
-  <img alt="AWS" src="https://img.shields.io/badge/AWS-232F3E">
-  <img alt="Kafka" src="https://img.shields.io/badge/Kafka-231F20?logo=apachekafka&logoColor=white">
-  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
-  <img alt="DynamoDB" src="https://img.shields.io/badge/DynamoDB-4053D6?logo=amazondynamodb&logoColor=white">
-  <img alt="Kong" src="https://img.shields.io/badge/Kong-003459?logo=kong&logoColor=white">
-</p>
-<b>Architecture:</b> microservices · event-driven systems · hexagonal architecture · idempotency · circuit breaker & bulkhead · observability
- 
-## 🤖 How I work with AI
- 
-1. **Spec first**: clear requirements and acceptance criteria before any code.
-2. **Agent assists**: AI helps generate code, tests and documentation.
-3. **Human reviews everything**: nothing ships without my review.
-## 🌎 Languages
- 
-Spanish (native) · Guaraní (native) · English (professional working proficiency)
- 
-## 📫 Let's talk
- 
-If you're building something in **payments, fintech or distributed systems**, I'd love to hear about it.
-Reach me on [LinkedIn](https://www.linkedin.com/in/fabianskier/).
- 
+| **[courier](https://github.com/fabianskier/courier)** | Delivers webhooks reliably: retries, signatures and a record of every attempt. Its MCP server lets an AI agent find out why a delivery failed. | Elixir · Phoenix · PostgreSQL · React · MCP |
+| **[smelt](https://github.com/fabianskier/smelt)** | Gives a coding task to Claude Code in an isolated workspace, runs fixed checks on the result, and asks a person before merging. | Elixir · Claude Code · OpenSpec |
+| **[dealhound](https://github.com/fabianskier/dealhound)** | Terminal agent that looks for the cheapest way to buy in Paraguay, with a model that runs locally. A learning project, in progress. | TypeScript · Ollama |
+
+## Selected work for employers
+
+The code is private, so here is what I built.
+
+| System | What it does | Built with |
+|---|---|---|
+| **Payments API Hub** | One entry point for a platform with **~2.4M transactions a month**. New products plug in without touching the core. | Java · Spring Boot · Kong · DynamoDB |
+| **Webhook notifications** | Delivers payment events with retries for up to 24 hours, a full audit trail and manual resend. | AWS Lambda · Step Functions · SQS · EventBridge |
+| **Cross-border QR payments** | QR integrations for Argentina, Bolivia, Colombia and Peru. | Java · Spring Boot |
+| **Insurance data pipeline** | Brings data from many formats into one system, through a small language built with Elixir metaprogramming. | Elixir · GenStage · GraphQL · React |
+
+## What I work with
+
+- **AI:** agents, tool calling, evals, MCP, Claude API, Langfuse
+- **Backend:** Java, Spring Boot, Elixir, Phoenix, Python, FastAPI, Ruby on Rails
+- **Frontend:** TypeScript, React, GraphQL
+- **Data and cloud:** PostgreSQL, DynamoDB, Kafka, AWS, Kubernetes, Docker
+
+## Let's talk
+
+If you want to take an AI integration to production, or you work on payments and distributed systems, write to me on [LinkedIn](https://www.linkedin.com/in/fabianskier/).
