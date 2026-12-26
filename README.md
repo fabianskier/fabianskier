@@ -29,6 +29,7 @@ Python · FastAPI · PostgreSQL · React · Claude · Langfuse
 
 | Project | What it does | Built with |
 |---|---|---|
+| **[subtitulos](https://github.com/fabianskier/subtitulos)** | Chrome extension that changes the English captions of video lessons to Spanish, a little ahead of the video, with a model that runs locally. | JavaScript · Chrome Extensions · Ollama |
 | **[courier](https://github.com/fabianskier/courier)** | Delivers webhooks reliably: retries, signatures and a record of every attempt. Its MCP server lets an AI agent find out why a delivery failed. | Elixir · Phoenix · PostgreSQL · React · MCP |
 | **[smelt](https://github.com/fabianskier/smelt)** | Gives a coding task to Claude Code in an isolated workspace, runs fixed checks on the result, and asks a person before merging. | Elixir · Claude Code · OpenSpec |
 | **[dealhound](https://github.com/fabianskier/dealhound)** | Terminal agent that looks for the cheapest way to buy in Paraguay, with a model that runs locally. A learning project, in progress. | TypeScript · Ollama |
